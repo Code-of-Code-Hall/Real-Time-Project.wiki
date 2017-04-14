@@ -79,9 +79,11 @@ Building the humidity sensor:
 The sensing probe was manufactured by inserting the two nails into the insulating material so that the nails were parallel and roughly 1cm apart. Care was taken to ensure that the nails were not in contact with each other at any point. Wires were then soldered onto the nails so that the probe could be connected to the jumpers on the PCB before the top of the probe was sealed in plastic to ensure it was watertight. An image of the finished probe can be seen in figure 2, with a schematic showing the working principle of the voltage divider in figure 3.
 
 ![](https://github.com/Code-of-Code-Hall/images/blob/master/Figure3.PNG?raw=true)
+
 Figure 3: Image of the humidity sensor
 
 ![](https://github.com/Code-of-Code-Hall/images/blob/master/Figure4.PNG?raw=true)
+
 Figure 4: Working principle of voltage divider. As the soil becomes drier, the resistance of the probe increases, thus increasing the voltage measured at Vout with respect to ground.
 
 Building the Reservoir:
