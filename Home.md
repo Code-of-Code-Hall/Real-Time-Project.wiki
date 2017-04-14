@@ -82,7 +82,7 @@ The sensing probe was manufactured by inserting the two nails into the insulatin
 
 Figure 3: Image of the humidity sensor
 
-![](https://github.com/Code-of-Code-Hall/images/blob/master/Figure4.PNG?raw=true)
+![](https://github.com/Code-of-Code-Hall/images/blob/master/Figure.PNG?raw=true)
 
 Figure 4: Working principle of voltage divider. As the soil becomes drier, the resistance of the probe increases, thus increasing the voltage measured at Vout with respect to ground.
 
