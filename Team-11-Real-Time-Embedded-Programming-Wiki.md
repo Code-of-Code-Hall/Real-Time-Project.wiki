@@ -153,18 +153,18 @@ Note: the reason why the GUI was designed and laid out exclusively through code 
 4. The main function which runs the application:
     + main.cpp: constructs the window i.e. GUI, calls the timerEvent() function every 10ms and executes the application
 
-5. A .pro file: QwtExample.pro. The .pro file lets “qmake”, a make-makefile tool, know which libraries, classes, functions etc. are used for this application. This is necessary for the generation of a Makefile which directs the compiler “make” on how to compile and link a program.
+5. A .pro file: WateringSoftware.pro. The .pro file lets “qmake”, a make-makefile tool, know which libraries, classes, functions etc. are used for this application. This is necessary for the generation of a Makefile which directs the compiler “make” on how to compile and link a program.
     + To compile the code type the following series of commands into the terminal:
  
-        i) “qmake QwtExample.pro”
+        i) “qmake WateringSoftware.pro”
          
         ii) “make”
 
      + To start the program type:
 
-         i) “sudo startx ./QwtExample”: to start on RPI when accessing it remotely
+         i) “sudo startx ./WateringSoftware”: to start on RPI when accessing it remotely
          
-         ii) Or “sudo ./QwtExample”: when accessing it directly
+         ii) Or “sudo ./WateringSoftware”: when accessing it directly
 
 ## Test Result/Evaluation of Design
 
