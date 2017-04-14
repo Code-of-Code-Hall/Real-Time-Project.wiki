@@ -122,6 +122,20 @@ Code Explained:
     + adcreader.cpp: contains the implementations of the functions defined in adcreader.h
 
 3. Displaying ADC data on display and triggering solenoid valve based on incoming humidity data from the ADC. Note: the qwt library is an essential prerequisite for this. The Graphical user interface (GUI) can be seen in Figure 5 below.
+    + window.h: contains the definitions of the variables and functions used for displaying data and reacting to it appropriately.
+
+        i) Window(): Constructor which sets up the GUI
+   
+        ii) ~Window(): Destructor which deletes the GUI
+
+        iii) timerEvent(): a function which can be called every x ms. Inside timerEvent(), the getData() function is called which outputs the current sample acquired from the humidity sensor/ADC. The data point is then saved in a buffer which is initialized in the constructor Window(). Memmove() shifts an old data point down one memory location freeing up space for the new incoming one. The plot depicting the data is updated each time timerEvent() is called. This is also done for the upper and lower thresholds shown in Figure.. . The incoming data points are also converted into interpretable units; percentage dryness of soil in this case. This is done by dividing incoming data by (ADC value corresponding to 100% dry soil)/100 . The timerEvent() function also provides conditional information about the water present in the soil in the form of a progress bar and written updates. Most importantly, however, it relays signals to the output pin (GPIO 1) of the RPI to open and close the solenoid valve when water is or is not needed. The wiringPi library is used for this purpose.
+
+        iv) setThresholds#(): Sets the low threshold for soil dryness i.e. soil to dry for chosen plant
+	
+        v) setThresholdsH#(): Set the high threshold for soil dryness i.e. soil to wet for chosen plant
+	
+        vi) window.cpp: contains the implementations of the function defined in adcreader.h
+
 
 ![](https://github.com/Code-of-Code-Hall/images/blob/master/Figure5.PNG?raw=true)       
 Figure 5: GUI of qt Application
@@ -129,21 +143,9 @@ Figure 5: GUI of qt Application
 When then green line exceeds the upper threshold (blue line) the solenoid valve opens to water the plant. The solenoid valve closes again when the green line falls below the lower threshold (red line) i.e. the plant has enough water.
 The user can choose the type of plant he/she would like to water by clicking on the pushbuttons on the bottom left corner. Xerophytes do not need a lot of water thus clicking on the corresponding button sets the thresholds to a high dryness value. Hygrophytes need a lot of water thus clicking on their corresponding button sets the thresholds to lower dryness values. Clicking on Mesophytes  sets the thresholds to intermediate values.
 The progress bar informs the user how close percentage wise the soil dryness is to the upper threshold. This is dependent on the plant type chosen. The written update underneath comments briefly on whether or not there is sufficient water in the soil for the plant to survive. 
+   
 
-    + window.h: contains the definitions of the variables and functions used for displaying data and reacting to it appropriately.
-
-        i) Window(): Constructor which sets up the GUI
-	
-        ii) ~Window(): Destructor which deletes the GUI
-	
-        iii) timerEvent(): a function which can be called every x ms. Inside timerEvent(), the getData() function is called which outputs the current sample acquired from the humidity sensor/ADC. The data point is then saved in a buffer which is initialized in the constructor Window(). Memmove() shifts an old data point down one memory location freeing up space for the new incoming one. The plot depicting the data is updated each time timerEvent() is called. This is also done for the upper and lower thresholds shown in Figure.. . The incoming data points are also converted into interpretable units; percentage dryness of soil in this case. This is done by dividing incoming data by (ADC value corresponding to 100% dry soil)/100 . The timerEvent() function also provides conditional information about the water present in the soil in the form of a progress bar and written updates. Most importantly, however, it relays signals to the output pin (GPIO 1) of the RPI to open and close the solenoid valve when water is or is not needed. The wiringPi library is used for this purpose.
-	
-       iv) setThresholds#(): Sets the low threshold for soil dryness i.e. soil to dry for chosen plant
-	
-       v) setThresholdsH#(): Set the high threshold for soil dryness i.e. soil to wet for chosen plant
-	
-       vi) window.cpp: contains the implementations of the function defined in adcreader.h
-
+       
 Note: the reason why the GUI was designed and laid out exclusively through code rather than the qtcreator is that GUIs created with qtcreator often scale badly when depicted on different displays.
 
 4. The main function which runs the application:
@@ -171,16 +173,20 @@ Figure 6: GUI with labels showing the valve operations.
 
 The following youtube video provides some additional insight into the setup and operation of the automated watering system: <https://www.youtube.com/watch?v=LqJbMhZ6Usk&feature=em-share_video_user>
 
-## Possible Improvements
+## Conclusion and Possible Improvements
+
+The system operates as expected but there are some possible improvements that could be made in the future:
 
 ### Hardware
+
+
 
 ### Software
 
 + At this stage the ADC data is not filtered in anyway. To avoid high frequency noise the data is down sampled by plotting values at a different rate to that of acquisition. This limits the range of frequencies which can be realistically resolved on a graph (reduces the Nyquist Frequency) . This smooths the resulting curve. However, additional filtering such as 50Hz removal or a moving average filter could yield an even better result. 
 + A more attractive GUI could also be designed for future versions of this prototype.
 
-## Conclusion
+
 
 
 
