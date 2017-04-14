@@ -15,13 +15,29 @@ As part of the real-time embedded systems programming course at the University o
 
 ## Initial Design 
 
-[[images/Figure1.PNG]]
+![](https://github.com/Code-of-Code-Hall/images/blob/master/Figure1.PNG?raw=true)
+Figure 1: Solidworks rendering of initial design
+
+The DIY humidity sensor relays soil humidity data to the raspberry pi through an ADC. If the incoming data is below a pre-defined minimum humidity threshold the solenoid valve is opened and the plant is watered. As soon as the soil humidity exceeds a pre-defined maximum humidity value the valve is closed and water flow stops. The collected data is also depicted on a virtual interface to provide insight into the real-time state of the soil. 
 
 ## Hardware
 
-### Project Specific Components
+### PCB: Components
 
 * (x1) MCP3008P AD Converter
-* (x1) 26 pin 
+* (x1) 26 pin on GPIO Header
+* (x1) 1kΩ Resistor
+* (x1) 150kΩ Resistor
+* (x1) BC547 Transistor 
+* (x1) HE721C0510 Reed Relay 
+* (x1) 2mm DC Barrel Jack 
+* (x2) IC sockets
+* (x2) 0.1μF Ceramic Capacitor
+* (x2) 2 pin BDM Header
+* (x2) 5.1V Zener Diode
+
+![](https://github.com/Code-of-Code-Hall/images/blob/master/Figure2.PNG?raw=true)
+Figure 2: A schematic of the PCB 
+
 
 
