@@ -181,7 +181,7 @@ The system operates as expected but there are some possible improvements that co
 
 ### Hardware
 
-
++  Redesign of the water tank assembly to make it more compact and visually appealing
 
 ### Software
 
